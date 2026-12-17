@@ -31,7 +31,7 @@ const data = Array.from({ length: DATA_LENGTH }, (_, i) => DATA_LENGTH - 1 - i);
 console.log("")
 
 const start = performance.now();
-bubble_sort(data); // replace with your sorting function
+bubble_sort(data);
 const elapsedMs = performance.now() - start;
 
 console.log(`Sorted ${DATA_LENGTH} items in ${elapsedMs.toFixed(3)} ms`);

@@ -40,7 +40,7 @@ pub fn run() {
     let mut data: Vec<i32> = (0..DATA_LEN).rev().collect();
 
     let start = Instant::now();
-    select_sort(&mut data); // replace with your sorting function
+    select_sort(&mut data);
     let elapsed = start.elapsed();
 
     println!("Sorted {DATA_LEN} items in {elapsed:?}");

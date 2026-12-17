@@ -31,7 +31,7 @@ const ts_data: number[] = Array.from({ length: ts_DATA_LENGTH }, (_, i) => ts_DA
 console.log("")
 
 const ts_start = performance.now();
-ts_bubble_sort(ts_data); // replace with your sorting function
+ts_bubble_sort(ts_data);
 const ts_elapsedMs = performance.now() - ts_start;
 
 console.log(`Sorted ${ts_DATA_LENGTH} items in ${ts_elapsedMs.toFixed(3)} ms`);

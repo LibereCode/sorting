@@ -8,16 +8,26 @@ Some dude on the youtube-comment-section claimed that ts/js bubble-sort were
 faster than one written in c/c++.
 He was/is wrong.
 
-## Tests
+## Stats
+
+### Info
 
 I include a timer within the script,
 so stuff like build-system will not bloat the time.
+I do this for every language.
+Example, could look like:
 
-## Stats
+```rust
+/* -- snip -- */
+let start = Instant::now();
+bubble_sort(&mut data); // <-- only this is included in the timer
+let elapsed = start.elapsed();
+/* -- snip -- */
+```
 
 $ Data length == `i16::MAX` == 2^15 == 0x8000 == 32768 $
 
-### Bubble
+### Bubble-sort
 
 | lang                 | cli cmd                            | time (ms) old | time (ms)[^1] | vs c  |
 | :------------------- | :--------------------------------- | :------------ | ------------- | ----- |
@@ -37,6 +47,21 @@ $ Data length == `i16::MAX` == 2^15 == 0x8000 == 32768 $
 | 🌚 lua              | `lua src/bubble/main.lua`          | 10930 ms      | 8040 ms       | 48.43 |
 | 🐍 python uv        | `uv run bubble`                    | 44131 ms      | 36000 ms      | 217.9 |
 | 🐍 python           | `python -m src.bubble`             | 44500 ms      | 36900 ms      | 222.3 |
+
+### Select-sort
+
+> [!TODO]
+> Implement for all languages (not that hard, just copy and tweak).
+>
+> - [x] c
+> - [ ] go
+> - [ ] js
+> - [x] lua
+> - [x] rust
+> - [ ] ts
+> - [ ] zig
+>
+> Then write a table like I did for [bubble-sort](#bubble-sort)
 
 ## LICENSE
 

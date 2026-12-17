@@ -26,8 +26,7 @@ local function bubble_sort(data)
         end
         n = new_n
         io.stdout:write(
-            string.format(
-                "\027[2K󰒓 byte[0,len/2,len-1] == %d,%d,%d\n\027[A\r",
+            ("\027[2K󰒓 byte[0,len/2,len-1] == %d,%d,%d\n\027[A\r"):format(
                 data[1],
                 data[math.floor(len / 2)],
                 data[len]

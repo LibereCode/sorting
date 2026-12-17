@@ -69,5 +69,28 @@ $(SELECT_EXEC): $(SELECT_SRC).c
 c_select: $(SELECT_EXEC)
 	./$<
 
+# bun_bubble.js:
+# 	bun run $(BUBBLE_SRC).js
+# bun_bubble.ts:
+# 	bun run $(BUBBLE_SRC).ts
+# node_bubble.js:
+# 	node $(BUBBLE_SRC).js
+# node_bubble.ts:
+# 	node $(BUBBLE_SRC).ts
+
+# go_bubble:
+# 	go run ./src/bubble
+
+lua_select:
+	lua src/select/main.lua
+
+# python_bubble:
+# 	python -m src.bubble
+# python_uv_bubble:
+# 	uv run bubble
+
 rust_select:
 	cargo run --bin select --release
+
+# zig_bubble:
+# 	zig build bubble -Doptimize=fast
