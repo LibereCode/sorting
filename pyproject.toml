@@ -1,14 +1,15 @@
 [project]
-name = "bubble_sort"
+name = "sorting"
 version = "0.1.0"
-description = "Comparing language speed at running a **bubble sort**."
+description = "Comparing language speed at running different **sorting algorithms**."
 readme = "README.md"
 requires-python = ">=3.14"
 authors = [{ name = "LibereCode", email = "libere-code@posteo.org" }]
 dependencies = []
 
+
 [project.scripts]
-bubble_sort = "bubble_sort:main"
+bubble = "bubble:main"
 
 [build-system]
 requires = ["uv_build>=0.13.13,<0.14.0"]

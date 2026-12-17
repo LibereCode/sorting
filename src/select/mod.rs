@@ -1,5 +1,5 @@
-//! speed: (--release) ~195 ms | (cargo flags): ~205 ms  | (debug) ~3230 ms
-//! See: ../Cargo.toml
+//!TODO: speed: (--release) ~??? ms | (cargo flags): ~??? ms  | (debug) ~??? ms
+//! See: ../../Cargo.toml
 
 use std::time::Instant;
 
@@ -23,6 +23,9 @@ pub fn select_sort(data: &mut [i32]) {
             }
         }
         data.swap(i, n);
+        // let tmp = data[i];
+        // data[i] = data[n];
+        // data[n] = tmp;
         print!(
             "\x1b[2K󰒓 byte[0,len/2,len-1] == {},{},{}\n\x1b[A\r",
             data[0],

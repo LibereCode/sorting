@@ -1,7 +1,7 @@
 /// # Usage
 /// ```sh
-/// go run .    # compiles and run (optimized)
+/// go run ./src/bubble    # compiles and run (optimized)
 /// ```
-module bubble_sort
+module sorting
 
 go 1.27.4

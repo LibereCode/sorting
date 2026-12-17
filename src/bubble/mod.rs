@@ -13,7 +13,7 @@ const DATA_LEN: i32 = 0x8_000; // i32::from(i16::MAX)
 ///
 /// Either way: 🫧 sort
 #[allow(clippy::manual_swap)] // much faster
-fn bubble_sort(data: &mut [i32]) {
+pub fn bubble_sort(data: &mut [i32]) {
     let len = data.len();
     let mut n = len;
     let mut new_n: usize;
@@ -41,7 +41,7 @@ fn bubble_sort(data: &mut [i32]) {
     println!();
 }
 
-fn main() {
+pub fn run() {
     // worst case for bubble sort (reversed order)
     let mut data: Vec<i32> = (0..DATA_LEN).rev().collect();
 

@@ -2,6 +2,8 @@
 
 const std = @import("std");
 
+const targets: []const []const u8 = &.{"bubble"}; // TODO: add: {, "sort"}
+
 /// # Usage
 /// ```sh
 /// zig build run                   # debug (slow)
@@ -11,18 +13,21 @@ pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
 
-    const exe = b.addExecutable(.{
-        .name = "bubble_sort",
-        .root_module = b.createModule(.{
-            .root_source_file = b.path("src/main.zig"),
-            .target = target,
-            .optimize = optimize,
-        }),
-    });
+    for (targets) |name| {
+        const path = b.path(b.fmt("src/{s}/main.zig", .{name}));
+        const exe = b.addExecutable(.{
+            .name = name,
+            .root_module = b.createModule(.{
+                .root_source_file = path,
+                .target = target,
+                .optimize = optimize,
+            }),
+        });
 
-    b.installArtifact(exe);
-    const run_exe = b.addRunArtifact(exe);
+        b.installArtifact(exe);
+        const run_exe = b.addRunArtifact(exe);
 
-    const run_step = b.step("run", "Run the executable");
-    run_step.dependOn(&run_exe.step);
+        const run_step = b.step(name, b.fmt("{s}", .{name}));
+        run_step.dependOn(&run_exe.step);
+    }
 }

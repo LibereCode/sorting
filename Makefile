@@ -1,52 +1,73 @@
 CC			?= gcc
 CFLAGS		?= -O3
 
-APP			?= bubble_sort
 SRCDIR		?= src
-SRC			?= src/$(APP).c
 BUILD		?= build
-TARGET		?= $(BUILD)/$(APP)
 
-.PHONY: all run build clean slow
+.PHONY: all clean
 
-# ========= c =========
+# build all different algorithms
+all: $(BUBBLE_EXEC)
 
-all: build
+# ========= bubble sort =========
 
-$(TARGET): $(SRC)
+BUBBLE_EXEC		?= $(BUILD)/bubble
+BUBBLE_SRC		?= $(SRCDIR)/bubble/main
+
+$(BUBBLE_EXEC): $(BUBBLE_SRC).c
 	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) -o $@ $<
 
-build: $(TARGET)
-
-run: $(TARGET)
+c_bubble: $(BUBBLE_EXEC)
 	./$<
 
-$(BUILD)/slow: $(SRC)
+$(BUILD)/bubble_slow: $(BUBBLE_SRC).c
 	@mkdir -p $(@D)
 	$(CC) -O0 -o $@ $<
 
-slow: $(BUILD)/slow
+c_bubble_slow: $(BUILD)/bubble_slow
 	./$<
 
 clean:
 	rm -rf $(BUILD)
 
-# ======== js/ts =======
+bun_bubble.js:
+	bun run $(BUBBLE_SRC).js
+bun_bubble.ts:
+	bun run $(BUBBLE_SRC).ts
+node_bubble.js:
+	node $(BUBBLE_SRC).js
+node_bubble.ts:
+	node $(BUBBLE_SRC).ts
 
-$(SRCDIR)/$(APP).js:
-	bun run bubble_sort.js
+go_bubble:
+	go run ./src/bubble
 
-$(SRCDIR)/$(APP).ts:
-	bun run bubble_sort.ts
+lua_bubble:
+	lua src/bubble/main.lua
 
-$(SRCDIR)/$(APP).js:
-	node bubble_sort.js
+python_bubble:
+	python -m src.bubble
+python_uv_bubble:
+	uv run bubble
 
-$(SRCDIR)/$(APP).ts:
-	node bubble_sort.ts
+rust_bubble:
+	cargo run --release --bin bubble
 
-# ======== rust =======
+zig_bubble:
+	zig build bubble -Doptimize=fast
 
-$(SRCDIR)/main.rs:
-	cargo run --release
+# ========= select sort =========
+
+SELECT_EXEC		?= $(BUILD)/select
+SELECT_SRC		?= $(SRCDIR)/select/main
+
+$(SELECT_EXEC): $(SELECT_SRC).c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -o $@ $<
+
+c_select: $(SELECT_EXEC)
+	./$<
+
+rust_select:
+	cargo run --bin select --release
