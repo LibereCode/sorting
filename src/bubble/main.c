@@ -33,10 +33,12 @@ void bubble_sort(int *data, int len) {
       //   new_n = i + 1;
       // }
       if (*(data + i) > *(data + i + 1)) {
+        new_n = i + 1;
         int tmp = *(data + i);
         *(data + i) = *(data + i + 1);
         *(data + i + 1) = tmp;
-        new_n = i + 1;
+        // *(data + i) = *(data + new_n); // BUG for some reason this
+        // *(data + new_n) = tmp;         //     runs 10x slower
       }
     }
     n = new_n;

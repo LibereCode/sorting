@@ -59,9 +59,24 @@ $ Data length == `i16::MAX` == 2^15 == 0x8000 == 32768 $
 > - [x] lua
 > - [x] rust
 > - [ ] ts
-> - [ ] zig
+> - [x] zig
 >
 > Then write a table like I did for [bubble-sort](#bubble-sort)
+
+## TODO
+
+See [sorting algo wikipedia](https://en.wikipedia.org/wiki/Sorting_algorithm#Comparison_of_algorithms)
+
+Planned sorting implementations (and their min|avg|max time complexity):
+
+- [x] Bubble sort $ O(n) | O(n²) | O(n²) $
+- [/] Selection sort $ O(n²) | O(n²) | O(n²) $
+- [ ] Insertion sort ...$ O(n) | O(n²) ......| O(n²) $
+- [ ] Merge sort .$ O(n log n) | O(n log n) .| O(n log n) $
+- [ ] Quicksort ..$ O(n log n) | O(n log n) .| O(n²) $
+- [ ] Heapsort ...$ O(n log n) | O(n log n) .| O(n log n) $
+
+**n** = number of items; **k** = key range or base; **d** = number of digit passes.
 
 ## LICENSE
 

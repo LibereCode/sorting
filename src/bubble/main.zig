@@ -1,5 +1,5 @@
-//! speed: (--Doptimize=fast) ~147 ms | (debug) ~2820 ms
-//! See <../build.zig>
+//! speed: (--Doptimize=fast) ~147 ms | (debug) ~2320 ms
+//! See <../../build.zig>
 const std = @import("std");
 
 /// Will sort the list `data` with the shitty ass algorithm *bubble-sort*.
@@ -9,18 +9,17 @@ const std = @import("std");
 /// then it will only iterate until the last known unsorted.
 ///
 /// Either way: 🫧 sort
-fn bubbleSort(data: []i32) void {
+fn bubble_sort(data: []i32) void {
     const len: usize = data.len;
     var n: usize = len;
     while (n > 1) {
         var new_n: usize = 1;
-        var i: usize = 0;
-        while (i < n - 1) : (i += 1) {
+        for (0..(n - 1)) |i| {
             if (data[i] > data[i + 1]) {
-                const tmp = data[i];
-                data[i] = data[i + 1];
-                data[i + 1] = tmp;
                 new_n = i + 1;
+                const tmp = data[i];
+                data[i] = data[new_n];
+                data[new_n] = tmp;
             }
         }
         n = new_n;
@@ -42,7 +41,7 @@ pub fn main(init: std.process.Init) !void {
     }
 
     const start = std.Io.Clock.awake.now(init.io);
-    bubbleSort(&data);
+    bubble_sort(&data);
     const elapsed_ns = start.durationTo(std.Io.Clock.awake.now(init.io)).nanoseconds;
 
     std.debug.print("Sorted {d} items in {d} ms\n", .{ DATA_LEN, @divTrunc(elapsed_ns, 1_000_000) });

@@ -1,5 +1,5 @@
 //! speed: (--release) ~195 ms | (cargo flags): ~205 ms  | (debug) ~3230 ms
-//! See: ../Cargo.toml
+//! See: ../../Cargo.toml
 
 use std::time::Instant;
 

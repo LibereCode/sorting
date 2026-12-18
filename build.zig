@@ -2,7 +2,7 @@
 
 const std = @import("std");
 
-const targets: []const []const u8 = &.{"bubble"}; // TODO: add: {, "sort"}
+const targets: []const []const u8 = &.{ "bubble", "select" };
 
 /// # Usage
 /// ```sh
