@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "bubble_sort"
+name = "sorting"
 version = "0.1.0"

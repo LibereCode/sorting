@@ -2,8 +2,7 @@
 //! See: ../../Cargo.toml
 
 use std::time::Instant;
-
-const DATA_LEN: i32 = 0x8_000; // i32::from(i16::MAX)
+const DATA_LEN: i32 = 0x10_000; // i32::from(i16::MAX)
 
 /// Will sort the list `data` with the shitty ass algorithm *bubble-sort*.
 ///
@@ -31,12 +30,14 @@ pub fn bubble_sort(data: &mut [i32]) {
             }
         }
         n = new_n;
-        print!(
-            "\x1b[2K󰒓 byte[0,len/2,len-1] == {},{},{}\n\x1b[A\r",
-            data[0],
-            data[len / 2],
-            data[len - 1],
-        );
+        if cfg!(debug_assertions) {
+            print!(
+                "\x1b[2K󰒓 byte[0,len/2,len-1] == {},{},{}\n\x1b[A\r",
+                data[0],
+                data[len / 2],
+                data[len - 1],
+            );
+        }
     }
     println!();
 }

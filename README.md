@@ -53,13 +53,30 @@ $ Data length == `i16::MAX` == 2^15 == 0x8000 == 32768 $
 > [!TODO]
 > Implement for all languages (not that hard, just copy and tweak).
 >
-> - [x] c
+> - [x] [c](./src/bubble/main.c)
 > - [ ] go
 > - [ ] js
-> - [x] lua
-> - [x] rust
+> - [x] [lua](./src/bubble/main.lua)
+> - [x] [rust](./src/bubble/mod.rs)
 > - [ ] ts
-> - [x] zig
+> - [x] [zig](./src/bubble/main.zig)
+>
+> Then write a table like I did for [bubble-sort](#bubble-sort)
+
+### Merge-sort
+
+MUCH faster
+
+> [!TODO]
+> Implement for all languages (not that hard, just copy and tweak).
+>
+> - [ ] [c](./src/bubble/main.c)
+> - [ ] go
+> - [ ] js
+> - [ ] [lua](./src/bubble/main.lua)
+> - [x] [rust](./src/merge/mod.rs)
+> - [ ] ts
+> - [ ] [zig](./src/bubble/main.zig)
 >
 > Then write a table like I did for [bubble-sort](#bubble-sort)
 
@@ -69,12 +86,13 @@ See [sorting algo wikipedia](https://en.wikipedia.org/wiki/Sorting_algorithm#Com
 
 Planned sorting implementations (and their min|avg|max time complexity):
 
-- [x] Bubble sort $ O(n) | O(n²) | O(n²) $
-- [/] Selection sort $ O(n²) | O(n²) | O(n²) $
-- [ ] Insertion sort ...$ O(n) | O(n²) ......| O(n²) $
-- [ ] Merge sort .$ O(n log n) | O(n log n) .| O(n log n) $
-- [ ] Quicksort ..$ O(n log n) | O(n log n) .| O(n²) $
-- [ ] Heapsort ...$ O(n log n) | O(n log n) .| O(n log n) $
+- [x] Bubble sort .....$ O(n) ......| O(n²) ......| O(n²) .....$
+- [/] Selection sort ..$ O(n²) .....| O(n²) ......| O(n²) .....$
+- [ ] Insertion sort ..$ O(n) ......| O(n²) ......| O(n²) .....$
+- [/] Merge sort ......$ O(n log n) | O(n log n) .| O(n log n) $
+- [ ] Quicksort .......$ O(n log n) | O(n log n) .| O(n²) .....$
+- [ ] Heapsort ........$ O(n log n) | O(n log n) .| O(n log n) $
+- [ ] Radix ...........$ O(n log n) | O(n log n) .| O(n log n) $
 
 **n** = number of items; **k** = key range or base; **d** = number of digit passes.
 

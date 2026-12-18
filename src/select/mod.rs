@@ -26,12 +26,14 @@ pub fn select_sort(data: &mut [i32]) {
         // let tmp = data[i];
         // data[i] = data[n];
         // data[n] = tmp;
-        print!(
-            "\x1b[2K󰒓 byte[0,len/2,len-1] == {},{},{}\n\x1b[A\r",
-            data[0],
-            data[len / 2],
-            data[len - 1],
-        );
+        if cfg!(debug_assertions) {
+            print!(
+                "\x1b[2K󰒓 byte[0,len/2,len-1] == {},{},{}\n\x1b[A\r",
+                data[0],
+                data[len / 2],
+                data[len - 1],
+            );
+        }
     }
     println!();
 }

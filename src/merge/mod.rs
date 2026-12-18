@@ -1,97 +1,82 @@
-//! speed: (--release) ~195 ms | (cargo flags): ~205 ms  | (debug) ~3230 ms
+//! speed: (--release) ~0.472 ms | (cargo flags): ~49.55 ms  | (no flags) ~??? ms
 //! See: <../../Cargo.toml>
 //! [wikipedia](https://en.wikipedia.org/wiki/Merge_sort)
 
-use std::{mem::take, time::Instant};
+use std::{fmt::Display, time::Instant};
 
-const DATA_LEN: i32 = 0x2_000;
+// const DATA_LEN: i32 = 0x100_000; // took just 18.9 ms !!
+const DATA_LEN: i32 = 0x8_000;
 
-fn split_data(mut data: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
-    let len = data.len();
-    for i in 0..len {
-        let i_len = data[i].len();
-        let out = data[i].split_off(i_len / 2);
-        data.push(out);
-    }
-    data
-}
-fn split_all(mut data: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
-    let mut len = data[0].len();
-    while len != 1 {
-        data = split_data(data);
-        len = data[0].len();
-    }
-    data
-}
-
-fn merge_two(lhs: Vec<i32>, rhs: Vec<i32>) -> Vec<i32> {
-    let mut out = Vec::new();
+/// Used in `merge_sort()`
+///
+/// Unsure if I should use `Ord` or `PartialOrd`(allows using f32|f64)
+///
+/// # Example
+/// ```rust
+/// use sorting::merge::merge_pair;
+/// let mut lhs: Vec<i32> = vec![3, 1];
+/// let mut rhs: Vec<i32> = vec![2, 4];
+/// let merged: Vec<i32> = merge_pair(&lhs, &rhs);
+/// assert_eq!(&merged, &[2, 3, 1, 4]);
+/// ```
+/// ```rust
+/// use sorting::merge::merge_pair;
+/// let mut lhs: Vec<&str> = vec!["3", "\n", "a"];
+/// let mut rhs: Vec<&str> = vec!["$", "1", "4"];
+/// let merged: Vec<&str> = merge_pair(&lhs, &rhs);
+/// assert_eq!(&merged, &["$", "1", "3", "\n", "4", "a"]);
+/// ```
+/// ```rust
+/// use sorting::merge::merge_pair;
+/// let mut lhs: Vec<i32> = vec![33, 73, 13, 12];
+/// let mut rhs: Vec<i32> = vec![14, 71, 99, 21];
+/// let merged: Vec<i32> = merge_pair(&lhs, &rhs);
+/// assert_eq!(&merged, &[14, 33, 71, 73, 13, 12, 99, 21]);
+/// ```
+pub fn merge_pair<T: Ord + Copy>(lhs: &[T], rhs: &[T]) -> Vec<T> {
+    let mut out: Vec<T> = Vec::with_capacity(lhs.len() + rhs.len());
     let (mut i, mut j) = (0usize, 0usize);
+
     while i < lhs.len() && j < rhs.len() {
         if lhs[i] <= rhs[j] {
             out.push(lhs[i]);
             i += 1;
         } else {
-            out.push(rhs[i]);
+            out.push(rhs[j]);
             j += 1;
         }
     }
+
+    // add leftovers
     out.extend_from_slice(&lhs[i..]);
     out.extend_from_slice(&rhs[j..]);
     out
 }
-/// BUG: Does not sort correctly, and I don't really understand.
-/// Fix that.
-fn merge_all(mut data: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
-    while data.len() > 1 {
-        let mut merged = Vec::with_capacity(data.len().div_ceil(2));
-        let mut iter = data.into_iter(); // consumes data, yields owned Vec<i32>
-        while let Some(l) = iter.next() {
-            match iter.next() {
-                Some(r) => merged.push(merge_two(l, r)),
-                None => merged.push(l), // odd one out
-            }
-        }
-        data = merged;
-        print!(
-            "\x1b[2K󰒓 byte[0,len/2,len-1] == {}, {}, {}\n\x1b[A\r",
-            data[0][0],
-            data[0][data[0].len() / 2],
-            data[0][data[0].len() - 1],
-        );
-    }
-    println!();
-    data
-}
 
-// fn merge_all(mut data: )
-
-/// Will sort the list `data` with the shitty ass algorithm *bubble-sort*.
+/// A pretty good algorithm. Basically split list apart into smaller lists until
+/// you have a bunch of 1 item lists, then you will merge them in a sorted manner.
 ///
-/// During each iteration, swap with next item if that item is smaller.
-/// Will first iterate over all items,
-/// then it will only iterate until the last known unsorted.
-///
-/// Either way: 🫧 sort
-#[allow(clippy::manual_swap)] // much faster
-pub fn merge_sort(data: &mut [i32]) {
+/// Either way: HOLY SHIT IT IS MUCH FASTER !
+pub fn merge_sort<T: Ord + Copy + Display>(data: &mut [T]) {
     let len = data.len();
-    let mut n = len;
-    let mut new_n: usize;
-    while n > 1 {
-        new_n = 1;
-        for i in 0..(n - 1) {
-            if data[i] > data[i + 1] {
-                // data.swap(i, i + 1); // <- WARN really slow, but fixed with `--release` flag,
-                //                         If i did this instead, time (debug): ~14430ms == ~14s
-                let tmp = data[i];
-                data[i] = data[i + 1];
-                data[i + 1] = tmp;
+    if len <= 1 {
+        return;
+    }
 
-                new_n = i + 1;
-            }
-        }
-        n = new_n;
+    let mid = data.len() / 2;
+    let merged = {
+        let (lhs, rhs) = data.split_at_mut(mid); // <- the smaller boxes are made here
+        merge_sort(lhs);
+        merge_sort(rhs);
+
+        merge_pair(lhs, rhs)
+    };
+
+    data.clone_from_slice(&merged);
+
+    // I didn't know you could do this, THIS IS HUGE!
+    // Will not do stuff inside when running with `--release` flag
+    if cfg!(debug_assertions) {
         print!(
             "\x1b[2K󰒓 byte[0,len/2,len-1] == {},{},{}\n\x1b[A\r",
             data[0],
@@ -99,22 +84,17 @@ pub fn merge_sort(data: &mut [i32]) {
             data[len - 1],
         );
     }
-    println!();
 }
 
 pub fn run() {
     // worst case for bubble sort (reversed order)
-    let mut data = (0..DATA_LEN).rev().collect::<Vec<i32>>().repeat(10);
+    let mut data: Vec<i32> = (0..DATA_LEN).rev().collect::<Vec<i32>>();
 
     let start = Instant::now();
-
-    // merge_sort(&mut data);
-    let mut v_data = vec![data];
-    v_data = split_all(v_data);
-    v_data = merge_all(split_all(v_data));
-
+    merge_sort(&mut data);
     let elapsed = start.elapsed();
-    println!("{v_data:?}");
+    println!();
+    // println!("{data:?}");
 
-    println!("Sorted {} items in {elapsed:?}", v_data.len());
+    println!("Sorted {} items in {elapsed:?}", data.len());
 }
