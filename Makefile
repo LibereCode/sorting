@@ -94,3 +94,41 @@ rust_select:
 
 # zig_bubble:
 # 	zig build bubble -Doptimize=fast
+
+# ========= select sort =========
+
+MERGE_EXEC		?= $(BUILD)/merge
+MERGE_SRC		?= $(SRCDIR)/merge/main
+
+$(MERGE_EXEC): $(MERGE_SRC).c
+	@mkdir -p $(@D)
+	$(CC) $(CFLAGS) -o $@ $<
+
+c_merge: $(MERGE_EXEC)
+	./$<
+
+# bun_bubble.js:
+# 	bun run $(BUBBLE_SRC).js
+# bun_bubble.ts:
+# 	bun run $(BUBBLE_SRC).ts
+# node_bubble.js:
+# 	node $(BUBBLE_SRC).js
+# node_bubble.ts:
+# 	node $(BUBBLE_SRC).ts
+
+# go_bubble:
+# 	go run ./src/bubble
+
+# lua_select:
+# 	lua src/select/main.lua
+
+# python_bubble:
+# 	python -m src.bubble
+# python_uv_bubble:
+# 	uv run bubble
+
+rust_merge:
+	cargo run --bin merge --release
+
+# zig_bubble:
+# 	zig build bubble -Doptimize=fast

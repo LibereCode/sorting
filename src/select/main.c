@@ -19,7 +19,7 @@
 ///
 /// All cases are worst case, but at least it has few swaps
 /// (and therefor faster than bubble-sort's worst case)
-void bubble_sort(int *data, int len) {
+void select_sort(int *data, int len) {
   for (int i = 0; i < len - 1; i++) {
     int n = 1;
     for (int j = i; j < len - 1; j++) {
@@ -44,7 +44,7 @@ int main(void) {
   struct timespec t_start, t_end;
   clock_gettime(CLOCK_MONOTONIC, &t_start);
 
-  bubble_sort(data, DATA_LEN);
+  select_sort(data, DATA_LEN);
 
   clock_gettime(CLOCK_MONOTONIC, &t_end);
   double ms = (t_end.tv_sec - t_start.tv_sec) * 1000.0 +

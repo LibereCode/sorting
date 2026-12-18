@@ -67,16 +67,23 @@ $ Data length == `i16::MAX` == 2^15 == 0x8000 == 32768 $
 
 MUCH faster
 
+| lang                 | cli cmd                           | time (ms)[^1] | vs c  |
+| :------------------- | :-------------------------------- | ------------- | ----- |
+| 🔧 c silent         | `make c_merge`                    | 0.50 ms       | 1.000 |
+| 🔧 c print          | `make c_merge`                    | 43.67 ms      | 87.34 |
+| 🦀 rust release     | `cargo run --bin merge --release` | 0.472 ms      | 0.944 |
+| 🦀 rust cargo flags | `cargo run --bin merge`           | 49.55 ms      | 99.1  |
+
 > [!TODO]
 > Implement for all languages (not that hard, just copy and tweak).
 >
-> - [ ] [c](./src/bubble/main.c)
+> - [x] [c](./src/merge/main.c)
 > - [ ] go
 > - [ ] js
-> - [ ] [lua](./src/bubble/main.lua)
+> - [/] [lua](./src/merge/main.lua)
 > - [x] [rust](./src/merge/mod.rs)
 > - [ ] ts
-> - [ ] [zig](./src/bubble/main.zig)
+> - [ ] [zig](./src/merge/main.zig)
 >
 > Then write a table like I did for [bubble-sort](#bubble-sort)
 
